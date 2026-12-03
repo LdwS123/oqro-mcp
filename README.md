@@ -160,7 +160,8 @@ Filings can arrive late (the trade date can be weeks before the filing date; bot
 
 ## More
 
-- OQRO overview, REST API guide and social networks: <https://github.com/LdwS123/oqro-io>
+- OQRO overview and social networks: <https://github.com/LdwS123/oqro-io>
+- The same data as a free REST API (26 endpoints, OpenAPI 3.1): <https://github.com/LdwS123/oqro-api>
 - X [@oqrofinance](https://x.com/oqrofinance), [LinkedIn](https://www.linkedin.com/company/oqro/), [Instagram](https://www.instagram.com/oqrofinance/)
 - Built something with it, or found a gap? Post it in [Discussions](https://github.com/LdwS123/oqro-mcp/discussions). If the server is useful to you, a star on this repository helps other people find it.
 
