@@ -2,9 +2,9 @@
 
 # OQRO MCP server (free)
 
-A free, remote MCP server with 40 tools for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, red flags, 8-K events, IPOs and federal contracts** on US-listed companies. Ask Claude, ChatGPT, Cursor or any MCP client; every answer comes with the official filing it was read from.
+A free, remote MCP server with 43 tools for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, red flags, 8-K events, IPOs, mergers and acquisitions and federal contracts** on US-listed companies, plus the history of official US economic series. Ask Claude, ChatGPT, Cursor or any MCP client; every answer comes with the official filing it was read from.
 
-- **Price:** free. All 40 tools, no credit card, no trial that runs out, no paid tier for the server. You sign in with a free OQRO account (an email address is enough).
+- **Price:** free. All 43 tools, no credit card, no trial that runs out, no paid tier for the server. You sign in with a free OQRO account (an email address is enough).
 - **Server (remote, Streamable HTTP):** `https://oqro.io/api/mcp`
 - **Website and setup page:** <https://oqro.io/mcp>
 - **Protocol:** MCP `2025-06-18`
@@ -32,9 +32,9 @@ claude mcp add --transport http oqro https://oqro.io/api/mcp
 
 **Claude, ChatGPT and other clients:** add a remote MCP server (custom connector) with the URL above, then sign in when asked. Step-by-step screens are on <https://oqro.io/mcp>.
 
-## Tools (40)
+## Tools (43)
 
-All 40 tools are free with a free OQRO account. Each one is read-only and returns rows that link to the official record.
+All 43 tools are free with a free OQRO account. Each one is read-only and returns rows that link to the official record.
 
 **Find a company**
 
@@ -108,7 +108,10 @@ All 40 tools are free with a free OQRO account. Each one is read-only and return
 | `federal_contracts` | Prime federal contract awards mapped to public companies (USAspending.gov). |
 | `lobbying` | Federal lobbying spend per quarter from Lobbying Disclosure Act reports. |
 | `ipos` | IPOs priced, filed and lock-ups ending, read from the companies' own SEC filings. |
+| `ma_deals` | Mergers and acquisitions read from SEC 8-K filings: parties, status, value when disclosed and the source filing. Coverage is partial. |
+| `ma_deal` | One deal by its id, with every published development and the quoted passage of the filing. |
 | `economy` | Treasury yields, the Fed rate, inflation, jobs and the next releases, with their sources. |
+| `economy_series` | History of official series: Treasury yields, fed funds, CPI, jobs, CFTC positioning, Treasury cash and debt, Federal Reserve H.10 exchange rates. |
 | `calendar` | Earnings dates, economic releases and SEC filing deadlines for the next 30 days. |
 
 ## Example questions
@@ -118,6 +121,7 @@ All 40 tools are free with a free OQRO account. Each one is read-only and return
 - Show the politician trades in NVDA over the last year, with the official amount range and the link to each filing.
 - What did Berkshire Hathaway add to, trim or exit in its latest 13F?
 - Run a pre-mortem on Boeing: free cash flow, debt, dilution and the red-flag filings of the last 12 months.
+- Which acquisitions of financial companies were reported since September, and what do the filings say?
 
 ## What an answer looks like
 
@@ -144,7 +148,7 @@ The short guide for agents (addresses, tools, how to quote a filing) is at <http
 
 ## Sources
 
-SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports. Every record links to its source document.
+SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports. Economic series come from the US Treasury, the Federal Reserve, the New York Fed, the Bureau of Labor Statistics and the CFTC. Every record links to its source.
 
 ## What is free
 
@@ -161,7 +165,7 @@ Filings can arrive late (the trade date can be weeks before the filing date; bot
 ## More
 
 - OQRO overview and social networks: <https://github.com/LdwS123/oqro-io>
-- The same data as a free REST API (26 endpoints, OpenAPI 3.1): <https://github.com/LdwS123/oqro-api>
+- The same data as a free REST API (29 endpoints, OpenAPI 3.1): <https://github.com/LdwS123/oqro-api>
 - X [@oqrofinance](https://x.com/oqrofinance), [LinkedIn](https://www.linkedin.com/company/oqro/), [Instagram](https://www.instagram.com/oqrofinance/)
 - Built something with it, or found a gap? Post it in [Discussions](https://github.com/LdwS123/oqro-mcp/discussions). If the server is useful to you, a star on this repository helps other people find it.
 
