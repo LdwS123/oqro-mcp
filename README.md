@@ -4,12 +4,12 @@
 
 [![OQRO MCP connector](https://glama.ai/mcp/connectors/io.github.LdwS123/oqro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.LdwS123/oqro)
 
-A free, remote MCP server with 54 tools for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, red flags, 8-K events, IPOs, mergers and acquisitions and federal contracts** on US-listed companies, plus the history of official US economic series. Ask Claude, ChatGPT, Cursor or any MCP client; every answer comes with the official filing it was read from.
+A free, remote MCP server with 117 tools for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, red flags, 8-K events, IPOs, mergers and acquisitions and federal contracts** on US-listed companies, plus the history of official US economic series. Ask Claude, ChatGPT, Cursor or any MCP client; every answer comes with the official filing it was read from.
 
-- **Price:** free. All 54 tools, no credit card, no trial that runs out, no paid tier for the server. You sign in with a free OQRO account (an email address is enough).
+- **Price:** free. All 117 tools, no credit card, no trial that runs out, no paid tier for the server. You sign in with a free OQRO account (an email address is enough).
 - **Server (remote, Streamable HTTP):** `https://oqro.io/api/mcp`
 - **Website and setup page:** <https://oqro.io/mcp>
-- **Protocol:** MCP `2025-06-18`
+- **Protocol:** MCP `2025-11-25`, and back to `2024-11-05`
 - **Auth:** OAuth 2.1 with PKCE and dynamic client registration. Every request needs the sign-in: without a token the server answers HTTP 401 and points at its OAuth metadata, so your client opens the OQRO sign-in by itself. The tool list is public in the server card (<https://oqro.io/.well-known/mcp>).
 - **Usage:** your tool calls per day are shown in your account, under API keys and usage.
 
@@ -34,9 +34,11 @@ claude mcp add --transport http oqro https://oqro.io/api/mcp
 
 **Claude, ChatGPT and other clients:** add a remote MCP server (custom connector) with the URL above, then sign in when asked. Step-by-step screens are on <https://oqro.io/mcp>.
 
-## Tools (54)
+**A client that limits the number of tools:** use `https://oqro.io/api/mcp?tools=core`. It lists the 54 main tools only, which also takes less of the model's context.
 
-All 54 tools are free with a free OQRO account. Each one is read-only and returns rows that link to the official record.
+## Tools (117)
+
+All 117 tools are free with a free OQRO account. Each one is read-only and returns rows that link to the official record.
 
 **Find a company**
 
@@ -127,8 +129,95 @@ All 54 tools are free with a free OQRO account. Each one is read-only and return
 | `economy_series` | History of official series: Treasury yields, fed funds, CPI, jobs, CFTC positioning, Treasury cash and debt, Federal Reserve H.10 exchange rates. |
 | `calendar` | Earnings dates, economic releases and SEC filing deadlines for the next 30 days. |
 
+**Companies and market**
+
+| Tool | What it does |
+|---|---|
+| `top_movers` | The covered stocks that rose and fell the most in one session, each next to its usual daily move, the S&P 500 that day, and the filing, release or press story found for it when there is one. |
+| `market_overview` | The last completed session: the index ETFs (S&P 500, Nasdaq 100 and others), the 11 sectors, how many covered stocks rose and fell, and the largest companies that moved the most. |
+| `peers` | One covered company and the largest companies of its industry (its sector when the industry is too small), side by side: market value, 12-month price change, revenue and growth, gross, operating and net margin, R&D share, free cash flow margin, P/E, price to sales. |
+| `sector_overview` | One of the 11 stock-market sectors: its largest covered companies, the companies whose insiders bought and sold the most over the period, and the latest warning filings (auditor change, restatement, delisting notice and similar). |
+| `sector_flows` | The 11 sectors compared over 30 or 90 days: insider open-market purchases and sales in dollars, Congress purchases and sales (counts), and positions the followed funds added to or cut (counts). by="industry" gives the detail. |
+| `news_headlines` | Headlines from the press about covered companies, newest first: title, outlet, day and link to the article. |
+| `most_active_companies` | Covered companies with the most recent disclosures stored by OQRO, split by kind: insider trades, fund position changes, Congress trades, federal contracts. |
+| `new_companies` | Companies recently added to OQRO's coverage, newest first: new listings with their offering price and gross amount when a prospectus states them, and foreign filers. |
+| `data_freshness` | Every source OQRO loads with its newest record, last check, usual delay after publication, number of records, and whether it is up to date. |
+| `short_interest_ranking` | Covered stocks ranked at the latest FINRA settlement date by days to cover, by growth in shares sold short, or by shares sold short. |
+| `company_price_moves` | The days one covered stock moved far more than usual, newest first, with the filing, release or press story published around each when one was found. |
+| `sec_8k_feed` | Material event reports (SEC Form 8-K and 6-K) across all covered companies, newest first: what happened in one line, the item numbers, and the filing. |
+| `whats_new` | Every disclosure OQRO stored after a moment you give, newest first, all kinds together: insider trades, Congress trades, fund changes, 5% stakes, federal contracts. |
+
+**Insiders and Congress, in depth**
+
+| Tool | What it does |
+|---|---|
+| `insider_profile` | One company insider (officer, director or 10% owner) found by name: role, companies where they filed, number and result of their purchases, SEC enforcement releases that name them, and latest trades. |
+| `insider_performance` | What the stock did after each open-market purchase one insider disclosed: median result against the S&P 500 after 30, 90 and 180 days, share of purchases ahead of the index, and $1,000 placed after each one. |
+| `insider_holdings` | Shares one insider reported still owning, per company, direct and indirect, valued at the last close, with what they bought and sold on the open market in 12 months. |
+| `company_insiders` | The people who filed insider trades at one covered company, with the number of trades each filed. |
+| `cluster_buys` | Companies where several different insiders bought on the open market within a short window, latest first, with each buyer and amount. |
+| `insider_monthly` | Open-market purchases and sales by all insiders, per month: counts, dollars, companies bought, and planned sales (Form 144). |
+| `planned_sales_ranking` | Form 144 notices added up per company: insiders and large holders must file one before selling restricted shares, so it comes before the sale. |
+| `insider_buy_results` | Open-market insider purchases of $50,000 or more disclosed in the last 12 months with what the stock did 30, 90 or 180 days after the filing, against the S&P 500. |
+| `insider_copy_simulation` | Past simulation: $1,000 in every insider purchase that meets your rules, bought at the close of the filing day and held a fixed time, next to the same money in the S&P 500. |
+| `large_holder_buys` | Purchases of $50,000 or more by companies and funds that own over 10% of a stock (Berkshire Hathaway, for example) in the last 30 days, added up per holder and company. |
+| `insider_day` | All open-market insider trades made public on one day: totals, then the largest purchases and sales. |
+| `week_summary` | A week in one answer: how many insider purchases, large unplanned sales, Congress trades, contracts and fund changes became public, with the largest of each. |
+| `pay_ranking` | CEOs of covered companies ranked by total pay for the latest fiscal year, from proxy statements (SEC), with pay "actually paid" and the median. |
+| `person_sec_actions` | SEC litigation releases, administrative proceedings and trading suspensions that name a person or firm, over about three years, with the SEC's own title and link. |
+| `member_profile` | One member of the House or Senate found by name: chamber, companies traded, results of their disclosed purchases against the S&P 500, and latest trades. |
+| `company_members` | The members of Congress who disclosed trades in one covered company, with the number of trades each. |
+| `shared_members` | The members of Congress whose disclosed trades overlap most with one member's: how many companies both traded, and which. |
+| `congress_index` | $1,000 placed in every stock purchase disclosed by Congress, after it became public, next to the same money in the S&P 500: value, number of members, stocks ahead of the index, the weight of the five largest, biggest gains and losses. |
+| `congress_copy_simulation` | Past simulation: $1,000 in every disclosed Congress purchase that meets your rules, bought after the report became public and held a fixed time, next to the S&P 500. |
+| `congress_trade_results` | Stock purchases disclosed by members of Congress with what the stock did 30, 90 or 180 days after the report, against the S&P 500. |
+| `committee_overlap` | Congress trades of the current term where the member sits on a committee whose field covers the company's sector, latest first, with the committees. |
+| `bill_overlap` | Congress trades of the current term where the member sponsored bills in a policy area that covers the company's sector, latest first, with the bills. |
+| `late_congress_filings` | Stock trades members of Congress reported after the 45-day legal limit, longest delay first or latest first. |
+| `member_stock_moves` | For one member of Congress, the stocks they traded most with each trade placed on the price: close that day, purchases and sales, and the price change over the period. |
+| `campaign_finance` | Money raised, spent and in cash for candidates to the House, Senate or presidency, from the Federal Election Commission. |
+| `lobbying_ranking` | Federal lobbying over the last four reported quarters across covered companies: the largest spenders with their subjects, total per quarter, most common subjects and the largest lobbying firms. |
+
+**Funds, in depth**
+
+| Tool | What it does |
+|---|---|
+| `fund_directory` | The investment managers OQRO follows, with the value and number of their reported positions, the quarter and what they changed. |
+| `fund_profile` | One manager found by name: latest quarter, reported value, largest positions with their weight, and how many positions were opened, raised, cut and closed. |
+| `fund_position_changes` | Position by position, what one manager opened, raised, cut or closed in its latest quarter, with shares before and after. |
+| `fund_value_history` | Reported value of one manager, quarter by quarter, with the number of lines in the filing (one stock held by several subsidiaries takes several lines). |
+| `fund_track_record` | How the stocks a manager opened or raised did after the 13F became public, against the S&P 500: median and share ahead after 30, 90 and 180 days. |
+| `fund_trade_results` | Each stock one manager opened or raised, with its result against the S&P 500 30, 90 and 180 days after the 13F became public. |
+| `fund_changes_ranking` | Across all the managers OQRO follows, the largest positions opened, raised or cut in the latest quarter. |
+| `stake_filings` | Investors who crossed or updated a stake above 5% of a company, market-wide and latest first, with the percentage before and after. |
+| `institutional_ownership` | All 13F filers added up for one company: number of holders, shares, value, how many opened, closed, raised or cut, holders of puts and calls, and the ten largest. |
+
+**Public records and deals**
+
+| Tool | What it does |
+|---|---|
+| `recent_layoffs` | Layoff notices (WARN) that listed companies filed with US states: place, employees, notice and effective dates. |
+| `fda_feed` | Drug approvals, medical device clearances and approvals, and drug or device recalls by listed companies, newest first, from the FDA. Class I is the most serious recall class. |
+| `vehicle_recalls` | Safety recalls by listed car, truck and parts makers, from NHTSA: vehicles, component, units, and whether owners are told not to drive or to park outside. |
+| `product_recalls` | Consumer product recalls that name a listed company as maker, importer or seller, from the CPSC: product, hazard, units, injuries and remedy. |
+| `securities_cases` | Federal securities cases that name a listed company, newest first: court, docket, plaintiff (the SEC or private) and whether the case is closed. |
+| `clinical_trials` | Active Phase 2 and Phase 3 trials led by listed companies, from ClinicalTrials.gov, soonest primary completion first: what is tested, status and expected end of the main measurement. |
+| `sec_enforcement_feed` | SEC litigation releases, administrative proceedings and trading suspensions, newest first, whoever they name. |
+| `vehicle_investigations` | Defect investigations NHTSA opened into vehicles of listed makers, newest first. |
+| `consumer_complaints` | Listed financial companies ranked by consumer complaints in the latest complete month, from the CFPB. Counts are not adjusted for size, so large banks lead; a complaint is a consumer's statement, not a finding. |
+| `executive_donations` | Personal contributions to federal committees by executives of listed companies, newest first, as the committees filed them with the FEC. A contribution is the person's own act, not the company's. |
+| `pac_ranking` | Political action committees of listed companies ranked by contributions to federal candidates in the latest election cycle, from the FEC. The money comes from employees, not from the company's own funds. |
+| `business_review` | From the latest annual report (10-K or 20-F) of one company: sales by segment, product and region with the year before, and the opening of management's own discussion of results. |
+| `ma_precedents` | Mergers with the multiples paid: enterprise value to revenue, EBITDA and EBIT, and the premium over the price before the news. |
+| `ma_valuation` | For one merger (the id given by ma_deals): each figure behind its valuation with the filing it was read in, the formulas, and the multiples or the reason one cannot be given. |
+| `share_offerings` | Follow-on offerings and at-the-market programmes filed by listed companies in the last weeks: price, shares, gross amount and whether existing holders are the sellers. |
+
 ## Example questions
 
+- Which companies had several insiders buying within days of each other this month?
+- Which members of Congress reported trades after the 45-day limit, and how late were they?
+- How did the stocks Berkshire Hathaway opened or raised do after each 13F became public?
+- Which software companies were bought this year, and at what multiple of revenue?
 - Which insiders bought their own company's stock on the open market in the last 30 days, and which purchases were the largest?
 - Which insider purchases this week stand out against that company's last 20 years of filings?
 - Show the politician trades in NVDA over the last year, with the official amount range and the link to each filing.
@@ -161,7 +250,7 @@ The short guide for agents (addresses, tools, how to quote a filing) is at <http
 
 ## Sources
 
-SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports, the Federal Election Commission, the US Patent and Trademark Office, the US Department of Labor, the Federal Register, Congress.gov, FINRA. Economic series come from the US Treasury, the Federal Reserve, the New York Fed, the Bureau of Labor Statistics and the CFTC. Every record links to its source.
+SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports, the Federal Election Commission, the US Patent and Trademark Office, the US Department of Labor, the Federal Register, Congress.gov, FINRA, the FDA, NHTSA, the CPSC, the CFPB, ClinicalTrials.gov, CourtListener. Economic series come from the US Treasury, the Federal Reserve, the New York Fed, the Bureau of Labor Statistics and the CFTC. Every record links to its source.
 
 ## What is free
 
