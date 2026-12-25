@@ -2,9 +2,11 @@
 
 # OQRO MCP server (free)
 
-A free, remote MCP server with 43 tools for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, red flags, 8-K events, IPOs, mergers and acquisitions and federal contracts** on US-listed companies, plus the history of official US economic series. Ask Claude, ChatGPT, Cursor or any MCP client; every answer comes with the official filing it was read from.
+[![OQRO MCP connector](https://glama.ai/mcp/connectors/io.github.LdwS123/oqro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.LdwS123/oqro)
 
-- **Price:** free. All 43 tools, no credit card, no trial that runs out, no paid tier for the server. You sign in with a free OQRO account (an email address is enough).
+A free, remote MCP server with 54 tools for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, red flags, 8-K events, IPOs, mergers and acquisitions and federal contracts** on US-listed companies, plus the history of official US economic series. Ask Claude, ChatGPT, Cursor or any MCP client; every answer comes with the official filing it was read from.
+
+- **Price:** free. All 54 tools, no credit card, no trial that runs out, no paid tier for the server. You sign in with a free OQRO account (an email address is enough).
 - **Server (remote, Streamable HTTP):** `https://oqro.io/api/mcp`
 - **Website and setup page:** <https://oqro.io/mcp>
 - **Protocol:** MCP `2025-06-18`
@@ -32,9 +34,9 @@ claude mcp add --transport http oqro https://oqro.io/api/mcp
 
 **Claude, ChatGPT and other clients:** add a remote MCP server (custom connector) with the URL above, then sign in when asked. Step-by-step screens are on <https://oqro.io/mcp>.
 
-## Tools (43)
+## Tools (54)
 
-All 43 tools are free with a free OQRO account. Each one is read-only and returns rows that link to the official record.
+All 54 tools are free with a free OQRO account. Each one is read-only and returns rows that link to the official record.
 
 **Find a company**
 
@@ -45,6 +47,10 @@ All 43 tools are free with a free OQRO account. Each one is read-only and return
 | `compare_companies` | Two covered companies side by side, with the OQRO comparison page. |
 | `company_context` | What has been happening at one company: its weekly note, its Form 8-K reports, mergers and acquisitions, price moves. |
 | `company_records` | Public records beyond SEC filings: FDA approvals and recalls, NHTSA recalls, WARN layoff notices, federal securities cases, clinical trials, CFPB complaints. |
+| `company_timeline` | One dated list of what happened around one company: insider and Congress trades, 5% owners, contracts, filings. |
+| `patents` | US patents granted to one company, from the weekly USPTO grant files. |
+| `workforce` | Certified H-1B labor condition applications per quarter (US Department of Labor) and WARN Act layoff notices in six states. |
+| `public_attention` | Daily readers of a company's English Wikipedia article against its usual level. |
 
 **Insiders**
 
@@ -56,6 +62,7 @@ All 43 tools are free with a free OQRO account. Each one is read-only and return
 | `insider_buy_context` | A company's latest insider purchases, each with where the stock stood on the trade date. |
 | `insider_stats` | Insider buying statistics per year since 2006: purchases, sales, values, largest purchases. |
 | `leaderboard` | Members of Congress or insiders ranked by how their disclosed purchases did against the S&P 500. |
+| `executive_pay` | Executive pay from the pay-versus-performance table of the proxy statement. |
 
 **Congress**
 
@@ -64,6 +71,7 @@ All 43 tools are free with a free OQRO account. Each one is read-only and return
 | `congress_trades` | Stock transactions disclosed by members of Congress (House Clerk and Senate), with the official amount ranges. |
 | `congress_stats` | Congress stock trades per year from 2021: trades, members, reporting delay, most-traded stocks. |
 | `votes_near_trades` | Roll-call votes a member cast within 30 days of their own trade, on a bill that touches the traded company. |
+| `member_bills` | Bills of the current Congress that one member sponsored or cosponsored (Congress.gov). |
 
 **Funds and owners**
 
@@ -83,9 +91,12 @@ All 43 tools are free with a free OQRO account. Each one is read-only and return
 |---|---|
 | `latest_results` | Latest quarter, trailing twelve months, fiscal year and balance sheet from the company's own SEC filings. |
 | `financial_history` | Up to about 20 fiscal years of annual figures from the company's 10-K filings. |
+| `revenue_breakdown` | Revenue by business segment, product or service and geography. |
+| `dividends_and_offerings` | Dividends, stock splits and share offerings of one company. |
 | `earnings_dates` | Past results-announcement dates with the stock's move around each one. |
 | `price_history` | Daily, weekly or monthly closes next to the S&P 500, with drawdown from the high. |
 | `short_interest_history` | FINRA short interest counts for one stock: shares short, days to cover. |
+| `short_activity` | Daily FINRA short-sale volume and SEC fails to deliver for one stock. |
 | `off_exchange_volume` | Weekly dark-pool and other off-exchange volume for one stock (FINRA). |
 | `screen` | Filter and sort covered companies on published numbers. |
 | `rank_companies` | Rank companies on buybacks, revenue growth, cash, dividends or R&D share. |
@@ -107,6 +118,8 @@ All 43 tools are free with a free OQRO account. Each one is read-only and return
 |---|---|
 | `federal_contracts` | Prime federal contract awards mapped to public companies (USAspending.gov). |
 | `lobbying` | Federal lobbying spend per quarter from Lobbying Disclosure Act reports. |
+| `political_money` | A company's political action committee: raised, spent and given to candidates (Federal Election Commission). |
+| `government_documents` | Federal Register rules, proposed rules and notices that name a company, and presidential documents since 2017. |
 | `ipos` | IPOs priced, filed and lock-ups ending, read from the companies' own SEC filings. |
 | `ma_deals` | Mergers and acquisitions read from SEC 8-K filings: parties, status, value when disclosed and the source filing. Coverage is partial. |
 | `ma_deal` | One deal by its id, with every published development and the quoted passage of the filing. |
@@ -148,7 +161,7 @@ The short guide for agents (addresses, tools, how to quote a filing) is at <http
 
 ## Sources
 
-SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports. Economic series come from the US Treasury, the Federal Reserve, the New York Fed, the Bureau of Labor Statistics and the CFTC. Every record links to its source.
+SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports, the Federal Election Commission, the US Patent and Trademark Office, the US Department of Labor, the Federal Register, Congress.gov, FINRA. Economic series come from the US Treasury, the Federal Reserve, the New York Fed, the Bureau of Labor Statistics and the CFTC. Every record links to its source.
 
 ## What is free
 
